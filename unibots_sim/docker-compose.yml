@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  unibots:
+    container_name: unibots
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: unibots-sim:jazzy
+    environment:
+      - ROS_DOMAIN_ID=0
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+      - DISPLAY=${DISPLAY:-:0}
+      - GZ_SIM_RESOURCE_PATH=/usr/share/gz/gz-sim8/models:/usr/share/gz/gz-sim8/worlds
+      # Run Gazebo in headless mode (no GUI)
+      - HEADLESS=1
+    volumes:
+      # Mount for persistence and development
+      - ./gazebo/models:/usr/share/gz/gz-sim8/models:ro
+      - ./gazebo/worlds:/usr/share/gz/gz-sim8/worlds:ro
+      - ./ros2_ws/src:/ros2_ws/src:ro
+      # X11 for optional local GUI (not used in headless)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    ports:
+      # Foxglove WebSocket port
+      - "8765:8765"
+      # Gazebo transport (for remote visualization if needed)
+      - "11345:11345"
+    networks:
+      - unibots_network
+    command: >
+      bash -c "
+        source /opt/ros/jazzy/setup.bash &&
+        source /ros2_ws/install/setup.bash &&
+        ros2 launch unibots_gazebo arena_sim.launch.py headless:=true
+      "
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ros2", "topic", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  unibots_network:
+    driver: bridge

@@ -1,0 +1,872 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="unibots_arena">
+    <static>true</static>
+    
+    <!-- ============================================ -->
+    <!-- ARENA FLOOR: 2000mm x 2000mm, white         -->
+    <!-- ============================================ -->
+    <link name="floor">
+      <pose>0 0 0 0 0 0</pose>
+      <collision name="floor_collision">
+        <geometry>
+          <box>
+            <size>2.0 2.0 0.01</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="floor_visual">
+        <geometry>
+          <box>
+            <size>2.0 2.0 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================ -->
+    <!-- NORTH WALL (Yellow scoring zone) - Y = +1.0 -->
+    <!-- Wall: 150mm tall, black with yellow center  -->
+    <!-- ============================================ -->
+    <!-- North Wall Left Section (600mm) -->
+    <link name="north_wall_left">
+      <pose>-0.7 1.0 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.6 0.02 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.6 0.02 0.15</size></box></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- North Wall Center Section (800mm) - YELLOW Scoring Zone -->
+    <link name="north_wall_center">
+      <pose>0 1.0 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.8 0.02 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.8 0.02 0.15</size></box></geometry>
+        <material>
+          <ambient>1 1 0 1</ambient>
+          <diffuse>1 1 0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- North Wall Right Section (600mm) -->
+    <link name="north_wall_right">
+      <pose>0.7 1.0 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.6 0.02 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.6 0.02 0.15</size></box></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================ -->
+    <!-- EAST WALL (Orange scoring zone) - X = +1.0  -->
+    <!-- ============================================ -->
+    <!-- East Wall Front Section (600mm) -->
+    <link name="east_wall_front">
+      <pose>1.0 0.7 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.02 0.6 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.02 0.6 0.15</size></box></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- East Wall Center Section (800mm) - ORANGE Scoring Zone -->
+    <link name="east_wall_center">
+      <pose>1.0 0 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.02 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.02 0.8 0.15</size></box></geometry>
+        <material>
+          <ambient>1 0.5 0 1</ambient>
+          <diffuse>1 0.5 0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- East Wall Back Section (600mm) -->
+    <link name="east_wall_back">
+      <pose>1.0 -0.7 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.02 0.6 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.02 0.6 0.15</size></box></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================ -->
+    <!-- SOUTH WALL (Purple scoring zone) - Y = -1.0 -->
+    <!-- ============================================ -->
+    <!-- South Wall Left Section (600mm) -->
+    <link name="south_wall_left">
+      <pose>-0.7 -1.0 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.6 0.02 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.6 0.02 0.15</size></box></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- South Wall Center Section (800mm) - PURPLE Scoring Zone -->
+    <link name="south_wall_center">
+      <pose>0 -1.0 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.8 0.02 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.8 0.02 0.15</size></box></geometry>
+        <material>
+          <ambient>0.5 0 0.5 1</ambient>
+          <diffuse>0.5 0 0.5 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- South Wall Right Section (600mm) -->
+    <link name="south_wall_right">
+      <pose>0.7 -1.0 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.6 0.02 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.6 0.02 0.15</size></box></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================ -->
+    <!-- WEST WALL (Green scoring zone) - X = -1.0   -->
+    <!-- ============================================ -->
+    <!-- West Wall Front Section (600mm) -->
+    <link name="west_wall_front">
+      <pose>-1.0 0.7 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.02 0.6 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.02 0.6 0.15</size></box></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- West Wall Center Section (800mm) - GREEN Scoring Zone -->
+    <link name="west_wall_center">
+      <pose>-1.0 0 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.02 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.02 0.8 0.15</size></box></geometry>
+        <material>
+          <ambient>0 0.8 0 1</ambient>
+          <diffuse>0 0.8 0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- West Wall Back Section (600mm) -->
+    <link name="west_wall_back">
+      <pose>-1.0 -0.7 0.075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.02 0.6 0.15</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.02 0.6 0.15</size></box></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================ -->
+    <!-- SCORING NETS (200mm deep, below floor level)-->
+    <!-- ============================================ -->
+    <!-- North Net -->
+    <link name="north_net">
+      <pose>0 1.1 -0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry><box><size>0.8 0.2 0.1</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 0.5</ambient>
+          <diffuse>0.3 0.3 0.3 0.5</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- East Net -->
+    <link name="east_net">
+      <pose>1.1 0 -0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry><box><size>0.2 0.8 0.1</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 0.5</ambient>
+          <diffuse>0.3 0.3 0.3 0.5</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- South Net -->
+    <link name="south_net">
+      <pose>0 -1.1 -0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry><box><size>0.8 0.2 0.1</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 0.5</ambient>
+          <diffuse>0.3 0.3 0.3 0.5</diffuse>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- West Net -->
+    <link name="west_net">
+      <pose>-1.1 0 -0.05 0 0 0</pose>
+      <visual name="visual">
+        <geometry><box><size>0.2 0.8 0.1</size></box></geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 0.5</ambient>
+          <diffuse>0.3 0.3 0.3 0.5</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ============================================ -->
+    <!-- APRILTAGS - 36h11 family, 100x100mm each    -->
+    <!-- 6 tags per wall, IDs 0-23                   -->
+    <!-- Tags centered at height 75mm (mid-wall)     -->
+    <!-- Spacing: ~285mm between tag centers         -->
+    <!-- ============================================ -->
+    
+    <!-- NORTH WALL AprilTags (IDs 0-5) - facing -Y -->
+    <!-- Wall surface is at Y=0.99. Pose Y=0.985 gives 5mm clearance -->
+    <link name="apriltag_0">
+      <pose>-0.85 0.985 0.075 1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_0.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_0.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_1">
+      <pose>-0.55 0.985 0.075 1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_1.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_1.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_2">
+      <pose>-0.25 0.985 0.075 1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_2.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_2.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_3">
+      <pose>0.25 0.985 0.075 1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_3.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_3.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_4">
+      <pose>0.55 0.985 0.075 1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_4.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_4.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_5">
+      <pose>0.85 0.985 0.075 1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_5.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_5.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <!-- EAST WALL AprilTags (IDs 6-11) - facing -X -->
+    <!-- Wall surface is at X=0.99. Pose X=0.985 gives 5mm clearance -->
+    <link name="apriltag_6">
+      <pose>0.985 0.85 0.075 0 -1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_6.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_6.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_7">
+      <pose>0.985 0.55 0.075 0 -1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_7.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_7.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_8">
+      <pose>0.985 0.25 0.075 0 -1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_8.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_8.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_9">
+      <pose>0.985 -0.25 0.075 0 -1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_9.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_9.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_10">
+      <pose>0.985 -0.55 0.075 0 -1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_10.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_10.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_11">
+      <pose>0.985 -0.85 0.075 0 -1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_11.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_11.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <!-- SOUTH WALL AprilTags (IDs 12-17) - facing +Y -->
+    <!-- Wall surface is at Y=-0.99. Pose Y=-0.985 gives 5mm clearance -->
+    <link name="apriltag_12">
+      <pose>0.85 -0.985 0.075 -1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_12.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_12.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_13">
+      <pose>0.55 -0.985 0.075 -1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_13.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_13.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_14">
+      <pose>0.25 -0.985 0.075 -1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_14.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_14.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_15">
+      <pose>-0.25 -0.985 0.075 -1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_15.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_15.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_16">
+      <pose>-0.55 -0.985 0.075 -1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_16.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_16.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_17">
+      <pose>-0.85 -0.985 0.075 -1.5708 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_17.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_17.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <!-- WEST WALL AprilTags (IDs 18-23) - facing +X -->
+    <!-- Wall surface is at X=-0.99. Pose X=-0.985 gives 5mm clearance -->
+    <link name="apriltag_18">
+      <pose>-0.985 -0.85 0.075 0 1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_18.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_18.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_19">
+      <pose>-0.985 -0.55 0.075 0 1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_19.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_19.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_20">
+      <pose>-0.985 -0.25 0.075 0 1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_20.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_20.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_21">
+      <pose>-0.985 0.25 0.075 0 1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_21.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_21.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_22">
+      <pose>-0.985 0.55 0.075 0 1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_22.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_22.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <link name="apriltag_23">
+      <pose>-0.985 0.85 0.075 0 1.5708 0</pose>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.1 0.1</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+          <pbr>
+            <metal>
+              <albedo_map>model://arena/materials/textures/tag36h11_23.png</albedo_map>
+              <emissive_map>model://arena/materials/textures/tag36h11_23.png</emissive_map>
+              <roughness>1.0</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+</sdf>

@@ -1,0 +1,33 @@
+{
+  "configById": {
+    "image-panel-arena": {
+      "cameraTopic": "/arena_camera/image",
+      "enabledMarkerTopics": [],
+      "synchronize": false
+    },
+    "image-panel-topdown": {
+      "cameraTopic": "/topdown_camera/image",
+      "enabledMarkerTopics": [],
+      "synchronize": false
+    },
+    "3d-panel": {
+      "followTf": "arena",
+      "scene": {
+        "backgroundColor": "#303030"
+      }
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "layout": {
+    "direction": "row",
+    "first": {
+      "direction": "column",
+      "first": "image-panel-arena",
+      "second": "image-panel-topdown",
+      "splitPercentage": 50
+    },
+    "second": "3d-panel",
+    "splitPercentage": 60
+  }
+}
